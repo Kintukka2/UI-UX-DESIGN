@@ -281,7 +281,12 @@
       });
 
       // Keyboard: arrows turn the globe when it has focus.
+      // focus ring for keyboard users only
+      cv.addEventListener("pointerdown", () => cv.classList.remove("kb"));
+      window.addEventListener("keydown", (e) => { if (e.key === "Tab") cv.classList.add("kb"); });
       cv.addEventListener("keydown", (e) => {
+        if (e.key === "Tab") return;
+        cv.classList.add("kb");
         const map = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] };
         const m = map[e.key];
         if (!m) return;
@@ -491,13 +496,18 @@
       const s = this.dotSize;
       // three passes by brightness band keep fillStyle changes low
       const bands = [[], [], []];
-      const lit = [];
+      const lit = [], white = [];
       for (const d of this.dots) {
         v[0] = d.x; v[1] = d.y; v[2] = d.z;
         this.project(v, p);
         if (p[2] <= 0.02) continue;
         if (d.owner && d.owner.status === "live" && d.owner.lit > 0) {
           lit.push(p[0], p[1], p[2], d.owner.lit, d.owner.id === this.hoverId || d.owner.id === this.highlightId ? 1 : 0);
+          continue;
+        }
+        if (d.owner && d.owner.status === "wave2" && this.previewMix > 0.02) {
+          // previewed Wave 2 dots light up white, as live ones light up green
+          white.push(p[0], p[1], p[2], d.owner.id === this.hoverId || d.owner.id === this.highlightId ? 1 : 0);
           continue;
         }
         const b = p[2] > 0.55 ? 2 : p[2] > 0.25 ? 1 : 0;
@@ -514,6 +524,12 @@
         ctx.fillStyle = rgba(lit[i + 4] ? [190, 255, 215] : COLORS.live, a);
         const ss = s * 1.25;
         ctx.fillRect(lit[i] - ss / 2, lit[i + 1] - ss / 2, ss, ss);
+      }
+      for (let i = 0; i < white.length; i += 4) {
+        const a = (0.4 + 0.6 * white[i + 2]) * this.previewMix;
+        ctx.fillStyle = `rgba(255,255,255,${white[i + 3] ? a : a * 0.92})`;
+        const ss = s * 1.3;
+        ctx.fillRect(white[i] - ss / 2, white[i + 1] - ss / 2, ss, ss);
       }
     }
 
@@ -538,15 +554,22 @@
           ctx.shadowBlur = 0;
         } else {
           const breathe = 0.5 + 0.5 * Math.sin(now / 900 + c.index);
+          const pm = this.previewMix;
           ctx.beginPath();
           this.path(c.feature);
-          const fillA = hot ? 0.22 : 0.05 + 0.08 * this.previewMix;
-          ctx.fillStyle = rgba(COLORS.wave, fillA);
+          // Preview on: a white fill, solid white edge and soft white glow, as prominent as the live green.
+          // Preview off: a quiet dashed outline.
+          ctx.fillStyle = `rgba(255,255,255,${(hot ? 0.3 : 0.16) * pm + (hot ? 0.22 : 0.05) * (1 - pm)})`;
           ctx.fill();
-          ctx.setLineDash([3, 3]);
-          ctx.strokeStyle = rgba(hot ? [235, 242, 255] : COLORS.wave, hot ? 0.95 : 0.35 + 0.25 * breathe * (0.4 + 0.6 * this.previewMix));
-          ctx.lineWidth = hot ? 1.4 : 0.9;
+          if (pm < 0.5) ctx.setLineDash([3, 3]);
+          ctx.shadowColor = "rgba(255,255,255,0.9)";
+          ctx.shadowBlur = (hot ? 16 : 8) * pm;
+          const off = hot ? 0.95 : 0.35 + 0.25 * breathe;
+          const on = hot ? 1 : 0.8;
+          ctx.strokeStyle = `rgba(255,255,255,${off + (on - off) * pm})`;
+          ctx.lineWidth = hot ? 1.8 : 0.9 + 0.3 * pm;
           ctx.stroke();
+          ctx.shadowBlur = 0;
           ctx.setLineDash([]);
         }
       }

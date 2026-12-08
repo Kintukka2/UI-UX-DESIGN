@@ -83,7 +83,8 @@ h1 {
 @media (max-width: 900px) { .globe-wrap { width: min(100%, 640px); } }
 .globe { display: block; width: 100%; height: 100%; touch-action: none; outline: none; border-radius: 50%; }
 .globe.is-dragging { cursor: grabbing !important; }
-.globe:focus-visible { box-shadow: 0 0 0 2px rgba(120, 170, 255, 0.5); }
+.globe:focus-visible { box-shadow: none; }
+.globe.kb:focus-visible { box-shadow: 0 0 0 2px rgba(120, 170, 255, 0.5); }
 
 .hint {
   position: absolute;
@@ -124,6 +125,7 @@ h1 {
   z-index: 2;
 }
 .tip[hidden] { display: none; }
+.tip .cc { margin-left: 4px; color: var(--muted); font: 500 11px var(--font-mono); letter-spacing: 0.06em; }
 .tip .ok { color: var(--live); font-size: 12px; }
 .tip .next { color: var(--muted); font-size: 12px; }
 
@@ -177,36 +179,36 @@ h1 {
 }
 .count { color: var(--live); }
 
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.chips.live { display: grid; gap: 8px; }
+/* Every chip is the same size: an equal-column grid of fixed-height cells, one code each. */
+.chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chips li { display: flex; }
 .chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  position: relative;
+  display: grid;
+  place-items: center;
   width: 100%;
-  min-height: 36px;
-  padding: 0 12px;
+  height: 44px;
+  padding: 0;
   border: 1px dashed rgba(170, 185, 215, 0.4);
   border-radius: 8px;
   background: transparent;
   color: #b6c0d6;
-  font: 500 14px var(--font-sans);
+  font: 500 15px var(--font-mono);
+  letter-spacing: 0.06em;
   cursor: pointer;
   transition: border-color 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.3s var(--ease);
 }
-.chips.wave .chip { width: auto; }
 .chip:hover, .chip.is-hover { border-color: rgba(220, 230, 255, 0.8); color: #fff; background: rgba(255, 255, 255, 0.05); }
-.chip:active { transform: scale(0.98); }
+.chip:active { transform: scale(0.97); }
 .chip:focus-visible { outline: 2px solid rgba(120, 170, 255, 0.8); outline-offset: 2px; }
 
 .chips.live .chip { border-style: solid; border-color: var(--line); color: var(--muted); }
-.chip .tk { width: 16px; height: 16px; fill: none; stroke: var(--live); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; stroke-dashoffset: 16; transition: stroke-dashoffset 0.5s var(--ease) 0.15s; }
+/* the tick sits in the corner so the code stays centred and the chip keeps its size */
+.chip .tk { position: absolute; top: 4px; right: 4px; width: 12px; height: 12px; fill: none; stroke: var(--live); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; stroke-dashoffset: 16; transition: stroke-dashoffset 0.5s var(--ease) 0.15s; }
 .chips.live .chip.is-live {
   border-color: rgba(74, 222, 128, 0.55);
   background: var(--live-bg);
   color: #dcfce7;
-  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5);
   animation: lit 0.9s var(--ease);
 }
 .chips.live .chip.is-live .tk { stroke-dashoffset: 0; }
