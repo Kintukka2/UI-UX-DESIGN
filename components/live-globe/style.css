@@ -83,7 +83,8 @@ h1 {
 @media (max-width: 900px) { .globe-wrap { width: min(100%, 640px); } }
 .globe { display: block; width: 100%; height: 100%; touch-action: none; outline: none; border-radius: 50%; }
 .globe.is-dragging { cursor: grabbing !important; }
-.globe:focus-visible { box-shadow: 0 0 0 2px rgba(120, 170, 255, 0.5); }
+.globe:focus-visible { box-shadow: none; }
+.globe.kb:focus-visible { box-shadow: 0 0 0 2px rgba(120, 170, 255, 0.5); }
 
 .hint {
   position: absolute;
