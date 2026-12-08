@@ -22,7 +22,7 @@ The Atlas Training Hub "Achievements" visual (WiseTech Global â†’ Dynamics 365 â
 
 ## Changing the countries
 
-Edit `LIVE` and `WAVE2` in `script.js`. Each entry is the ISO 3166 numeric `id` (as world-atlas uses it), a `name`, and the `lon`/`lat` where its beam lands. Moving a country from Wave 2 to Live is a cut and paste.
+Edit `LIVE` and `WAVE2` in `script.js`. Each entry is the ISO 3166 numeric `id` (as world-atlas uses it), a `name`, the alpha-2 `code` its chip shows, and the `lon`/`lat` where its beam lands. Moving a country from Wave 2 to Live is a cut and paste.
 
 ```js
 const globe = new LiveGlobe(canvas, { hub, live, wave2, onLit, onHover, onFocus });
