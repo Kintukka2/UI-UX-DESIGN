@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI-UX Design Portfolio</title>
+<style>
+:root{--bg:#0e0f12;--panel:#15171c;--line:#262a32;--text:#e8eaee;--mute:#8b92a0;--accent:#7cf0c4;--r:12px}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;grid-template-columns:300px 1fr;grid-template-rows:100%;overflow:hidden}
+aside{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.brand{padding:18px 18px 10px}
+.brand h1{font-size:16px;letter-spacing:.02em}
+.brand p{color:var(--mute);font-size:12px;margin-top:2px}
+.search{padding:0 14px 10px}
+.search input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 10px;font:inherit}
+.search input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px;border-bottom:1px solid var(--line)}
+.chip{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#06130d}
+nav{overflow:auto;flex:1;padding:8px 8px 20px}
+nav h2{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);padding:14px 10px 4px;font-weight:600}
+nav a{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:8px;color:var(--text);text-decoration:none;cursor:pointer}
+nav a:hover{background:#1d2027}
+nav a[aria-current=true]{background:#20262d;box-shadow:inset 2px 0 var(--accent)}
+nav a small{margin-left:auto;color:var(--mute);font-size:10px;border:1px solid var(--line);border-radius:4px;padding:0 5px}
+main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.bar .title{font-weight:600;white-space:nowrap}
+.bar .desc{color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.btn{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.seg{display:flex;gap:4px}
+.stage{flex:1;min-height:0;display:flex;justify-content:center;background:repeating-conic-gradient(#121419 0 25%,#0e0f12 0 50%) 0 0/24px 24px;overflow:auto}
+.stage iframe{border:0;background:#fff;width:100%;height:100%;transition:width .25s}
+.stage.tablet iframe{width:820px;margin:16px 0;height:calc(100% - 32px);border-radius:10px}
+.stage.mobile iframe{width:390px;margin:16px 0;height:calc(100% - 32px);border-radius:18px}
+.source,.home{padding:32px;overflow:auto;flex:1}
+.source{max-width:640px;margin:auto;align-self:center}
+.source h2{margin-bottom:8px}.source p{color:var(--mute);margin-bottom:12px}
+code{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12px}
+.home h2{font-size:22px;margin-bottom:4px}
+.home>p{color:var(--mute);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--accent);outline:0}
+.thumb{aspect-ratio:16/10;background:#1b1e25 center/cover no-repeat;display:grid;place-items:center;color:var(--mute);font-size:12px}
+.card div.t{padding:10px 12px 2px;font-weight:600}
+.card div.d{padding:0 12px 12px;color:var(--mute);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty{color:var(--mute);padding:20px 10px}
+@media(max-width:800px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow:auto}aside{max-height:42vh}.bar .desc{display:none}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><h1>UI-UX Design Portfolio</h1><p id="count"></p></div>
+  <div class="search"><input id="q" type="search" placeholder="Search…  ( / )" aria-label="Search designs"></div>
+  <div class="chips" id="chips"></div>
+  <nav id="nav" aria-label="Designs"></nav>
+</aside>
+<main>
+  <div class="bar">
+    <a class="btn" id="home" href="#">All</a>
+    <span class="title" id="title">Overview</span>
+    <span class="desc" id="desc"></span>
+    <div class="seg" id="seg">
+      <button class="btn" data-w="desktop" aria-pressed="true">Desktop</button>
+      <button class="btn" data-w="tablet" aria-pressed="false">Tablet</button>
+      <button class="btn" data-w="mobile" aria-pressed="false">Mobile</button>
+    </div>
+    <button class="btn" id="prev" title="Previous ( [ )">‹</button>
+    <button class="btn" id="next" title="Next ( ] )">›</button>
+    <button class="btn" id="reload">Reload</button>
+    <a class="btn" id="open" target="_blank" rel="noopener">Open ↗</a>
+  </div>
+  <div id="view" style="display:contents"></div>
+</main>
+
+<script>
+// To add a design: append one line here. path = folder with an index.html (omit `entry` for index.html).
+const ITEMS=[
+// ── Pages & sites
+{id:'dine-in-v2',name:'Dine In (v2)',cat:'Pages & sites',path:'sites/dine-in-v2/',desc:'Working copy of the Dine In site with the Chef card added to the homepage.'},
+{id:'dine-in-baseline',name:'Dine In (baseline)',cat:'Pages & sites',path:'sites/dine-in-baseline/',desc:'Untouched plain HTML rebuild of dine-in.com.au, kept as the reference.'},
+{id:'dine-in-squarespace',name:'Dine In (Squarespace kit)',cat:'Pages & sites',path:'sites/dine-in-squarespace/',source:true,desc:'v2 as copy-paste Code Blocks and Code Injection for Squarespace, generated by build.py.'},
+{id:'pricing-page',name:'Pricing page',cat:'Pages & sites',path:'components/pricing-page/',desc:'SimStudio pricing: Monthly/Yearly toggle, odometer prices, seat stepper, FAQ accordion.'},
+{id:'fullpage-slideshow',name:'Full-page slideshow',cat:'Pages & sites',path:'components/fullpage-slideshow/',desc:'Editorial homepage: one scroll per slide, shrinking logo, adaptive header colours.'},
+{id:'snap-scroll',name:'Snap scroll',cat:'Pages & sites',path:'components/snap-scroll/',desc:'One scroll, swipe or arrow key moves exactly one full-screen section.'},
+{id:'rate-screen',name:'App rating screen',cat:'Pages & sites',path:'components/rate-screen/',desc:'“How is Cloey doing?” onboarding step with laurel stars and a cheering panda.'},
+{id:'spot-me-rate',name:'Spot Me rating screen',cat:'Pages & sites',path:'components/spot-me-rate/',desc:'Rating screen rebranded for Spot Me, with a heart ring and pink confetti.'},
+// ── Cards
+{id:'product-card',name:'Product card',cat:'Cards',path:'components/product-card/',desc:'Editorial product hero with floating cut-out, retinting swatches and animated Add to bag.'},
+{id:'product-card-watch',name:'Product card (watch)',cat:'Cards',path:'components/product-card-watch/',desc:'ACIER watch card in golden hour on dark stone, with fly-to-cart.'},
+{id:'profile-card',name:'Profile card',cat:'Cards',path:'components/profile-card/',desc:'Coach profile: giant name behind a cut-out portrait and a split Book button.'},
+{id:'chef-card',name:'Chef card',cat:'Cards',path:'components/chef-card/',desc:'Profile card rebranded for Dine In’s Brooke Silk, gold on green.'},
+{id:'hover-gallery-card',name:'Hover gallery card',cat:'Cards',path:'components/hover-gallery-card/',desc:'daisyUI hover-gallery product card on an even 12px rhythm.'},
+{id:'hover-3d-card',name:'Hover 3D card',cat:'Cards',path:'components/hover-3d-card/',desc:'Credit card that tilts toward the pointer with a moving glare.'},
+{id:'rotating-cards',name:'Rotating cards',cat:'Cards',path:'components/rotating-cards/',desc:'A ring of ten rainbow glass cards turning in 3D. Pure CSS.'},
+{id:'testimonial-5-0',name:'Testimonial stack 5.0',cat:'Cards',path:'components/animated-testimonial-card-stack-5.0/',desc:'Three frosted sheets fan open and collapse into one card; quote lands word by word.'},
+{id:'testimonial-5-5',name:'Testimonial stack 5.5',cat:'Cards',path:'components/animated-testimonial-card-stack-5.5/',desc:'Camera pulls back from a studio photo; frosted card fills in word by word.'},
+{id:'bento-grid',name:'Bento grid',cat:'Cards',path:'components/bento-grid/',source:true,desc:'Magic UI bento demo in React + Tailwind (source only, BentoDemo.tsx).'},
+// ── Inputs & controls
+{id:'search-bar',name:'Search bar',cat:'Inputs & controls',path:'components/search-bar/',desc:'A magnifier that expands into a minimal pill search field.'},
+{id:'header-search',name:'Header search',cat:'Inputs & controls',path:'components/header-search/',desc:'Full-width search that sweeps down over the header with quick links.'},
+{id:'discount-button',name:'Discount button',cat:'Inputs & controls',path:'components/discount-button/',desc:'Apply button with shimmer, bounce, confetti on success and shake on error.'},
+{id:'theme-toggler',name:'Animated theme toggler',cat:'Inputs & controls',path:'components/theme-toggler/',desc:'Light/dark switch where the new theme grows out of the button.'},
+{id:'numeric-text',name:'Numeric text',cat:'Inputs & controls',path:'components/numeric-text/',desc:'Only the digits that changed roll, up or down, in ~200ms.'},
+{id:'number-roll',name:'Number roll',cat:'Inputs & controls',path:'components/number-roll/',desc:'Odometer digit strips with per-column stagger and selectable easing.'},
+{id:'numeric-text-react',name:'Numeric text (React)',cat:'Inputs & controls',path:'components/numeric-text-react/',desc:'React odometer with optional speed-following motion blur.'},
+// ── Motion, ads & reveals
+{id:'product-reveal',name:'Product reveal',cat:'Motion & ads',path:'components/product-reveal/',desc:'Jitter “Logo reveal” rebuilt: track, hard cut to the CO2 shoe, white sign-off.'},
+{id:'acier-reveal',name:'Acier reveal',cat:'Motion & ads',path:'components/acier-reveal/',desc:'Launch hero for the FOSLN Acier watch with live hands and a dive through the dial.'},
+{id:'now-playing-ad',name:'Now Playing ad',cat:'Motion & ads',path:'components/now-playing-ad/',desc:'Music-led video ad: eleven beat-cut shots under a working player, then the AVIA logo.'},
+{id:'booking-story-ad',name:'Booking story ad',cat:'Motion & ads',path:'components/booking-story-ad/',desc:'33-second kinetic-type travel ad plus the live booking UI it shows.'},
+{id:'exploratory-gallery',name:'Exploratory gallery',cat:'Motion & ads',path:'components/exploratory-gallery/',desc:'Glass cards glide past a lit slot; demo tour loops until you take over.'},
+{id:'orbit',name:'Orbit',cat:'Motion & ads',path:'components/orbit/',desc:'Seven cards fan out on a wheel swinging about a point below the screen.'},
+{id:'blur-list',name:'Blur List',cat:'Motion & ads',path:'components/blur-list/',desc:'Twelve words on a wheel tick past an arrow, blurring with distance.'},
+{id:'macbook-scroll',name:'MacBook scroll',cat:'Motion & ads',path:'components/macbook-scroll/',desc:'On scroll the screen ejects from a laptop and lands full-size. React + Motion + Tailwind (needs internet for CDNs).'},
+{id:'product-turntable',name:'Product turntable',cat:'Motion & ads',path:'components/product-turntable/',desc:'Drag or swipe to rotate a product; WebGL morph between photos.'},
+// ── AI & data
+{id:'ai-council',name:'AI Council',cat:'AI & data',path:'components/ai-council/',desc:'Council of AI agents as halo orbs on a ring, with tunable briefs and a weighted vote.'},
+{id:'fantasy-council',name:'Draft Council',cat:'AI & data',path:'components/fantasy-council/',desc:'AI Council as an ESPN fantasy basketball draft companion with nine personas.'},
+{id:'live-globe',name:'Live globe',cat:'AI & data',path:'components/live-globe/',desc:'Atlas rollout on a dotted globe: beams from Sydney light up each live country.'},
+{id:'persona',name:'Persona',cat:'AI & data',path:'components/persona/',source:true,desc:'AI Elements’ animated halo avatar in React + Tailwind (source only, PersonaDemo.tsx).'},
+];
+const CATS=['All',...new Set(ITEMS.map(i=>i.cat))];
+const $=s=>document.querySelector(s);
+const nav=$('#nav'),view=$('#view'),q=$('#q');
+let cat='All',cur=null,width='desktop';
+const url=i=>i.path+(i.entry||'index.html');
+// Thumbnails: preview.png when the folder has one; checked lazily so a missing file just shows a label.
+const thumb=i=>i.path+'preview.png';
+
+function visible(){
+  const t=q.value.trim().toLowerCase();
+  return ITEMS.filter(i=>(cat==='All'||i.cat===cat)&&(!t||(i.name+' '+i.desc+' '+i.cat).toLowerCase().includes(t)));
+}
+function renderChips(){
+  $('#chips').innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
+}
+function renderNav(){
+  const list=visible();let h='',last='';
+  for(const i of list){
+    if(i.cat!==last){h+=`<h2>${i.cat}</h2>`;last=i.cat}
+    h+=`<a data-id="${i.id}" ${cur&&cur.id===i.id?'aria-current="true"':''}>${i.name}${i.source?'<small>source</small>':''}</a>`;
+  }
+  nav.innerHTML=h||'<div class="empty">No matches.</div>';
+  $('#count').textContent=`${ITEMS.length} designs · ${list.length} shown`;
+}
+function showHome(){
+  cur=null;document.title='UI-UX Design Portfolio';
+  $('#title').textContent='Overview';$('#desc').textContent='Pick a design on the left, or click a card.';
+  $('#open').style.display=$('#reload').style.display=$('#seg').style.display='none';
+  const list=visible();
+  view.innerHTML=`<div class="home"><h2>Everything in the repo</h2><p>${list.length} designs. Arrow keys move between them once one is open.</p><div class="grid">${
+    list.map(i=>`<button class="card" data-id="${i.id}"><div class="thumb" style="background-image:url('${thumb(i)}')">${i.source?'source only':''}</div><div class="t">${i.name}</div><div class="d">${i.desc}</div></button>`).join('')
+  }</div></div>`;
+  renderNav();
+}
+function open(id,push=true){
+  const i=ITEMS.find(x=>x.id===id);if(!i)return showHome();
+  cur=i;if(push)history.replaceState(null,'','#'+id);
+  document.title=i.name+' · UI-UX Design Portfolio';
+  $('#title').textContent=i.name;$('#desc').textContent=i.desc;$('#desc').title=i.desc;
+  $('#open').style.display=$('#reload').style.display=$('#seg').style.display='';
+  $('#open').href=url(i);
+  if(i.source){
+    $('#open').style.display=$('#reload').style.display=$('#seg').style.display='none';
+    view.innerHTML=`<div class="source"><h2>${i.name}</h2><p>${i.desc}</p><p>This one is React source with no standalone page to run. Find it in <code>${i.path}</code>.</p></div>`;
+  }else{
+    view.innerHTML=`<div class="stage ${width}" id="stage" style="flex:1"><iframe src="${url(i)}" title="${i.name}" allow="autoplay; fullscreen; clipboard-write" loading="lazy"></iframe></div>`;
+  }
+  renderNav();
+}
+function step(d){
+  const l=visible();if(!l.length)return;
+  const n=cur?(l.findIndex(x=>x.id===cur.id)+d+l.length)%l.length:0;
+  open(l[n].id);
+}
+nav.addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(a)open(a.dataset.id)});
+view.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;renderChips();cur?renderNav():showHome()});
+q.addEventListener('input',()=>cur?renderNav():showHome());
+$('#home').addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',location.pathname);showHome()});
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;width=b.dataset.w;
+  document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const s=$('#stage');if(s)s.className='stage '+width});
+$('#reload').addEventListener('click',()=>{const f=view.querySelector('iframe');if(f)f.src=f.src});
+$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+addEventListener('keydown',e=>{
+  if(e.target===q){if(e.key==='Escape')q.blur();return}
+  if(e.key==='/'){e.preventDefault();q.focus()}
+  else if(e.key==='['||e.key==='ArrowUp'&&e.altKey)step(-1);
+  else if(e.key===']'||e.key==='ArrowDown'&&e.altKey)step(1);
+});
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);id?open(id,false):showHome()});
+renderChips();
+const start=location.hash.slice(1);start?open(start,false):showHome();
+</script>
+</body>
+</html>
