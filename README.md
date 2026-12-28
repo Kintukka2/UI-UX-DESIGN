@@ -2,6 +2,8 @@
 
 Reusable UI components in plain HTML, CSS and vanilla JS, ready to drop into any website or Shopify theme.
 
+**[Open the portfolio](index.html)**: one page to switch between every component and site below. Serve the repo root (`python3 -m http.server`) or open `index.html` directly.
+
 ## Components
 
 | Component | Description |
